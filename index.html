@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hockey temple</title>
+    <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.8) 0%, rgba(203, 181, 226, 0.8) 100%),
+                        url('https://library.sportingnews.com/styles/twitter_card_120x120/s3/2022-03/khl-logo-030822-getty-ftr.jpg?itok=mBlIAbCq');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            padding: 50px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #333;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        p {
+            color: #666;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .welcome-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin: 10px;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .features {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .feature {
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .feature p {
+            color: #888;
+            font-size: 0.9em;
+            margin: 0;
+        }
+
+        #chart, #chart2 {
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="welcome-icon">🏒🥅</div>
+        <h1>Hockey visualisation!</h1>
+        <p>Welcome!
+            On this page, you will find two interactive visualizations:
+            
+            1. Alexander Ovechkin's NHL Goals – a season-by-season view of his scoring record.
+            
+            2. KHL Gagarin Cup Winners – showing which teams have won the prestigious Gagarin Cup over the years.</p>
+        
+
+        <div class="features">
+            
+        </div>
+        <div id="chart"></div>
+        <div id="chart2"></div>
+    </div>
+    <script>
+        const ovechkinSpec = {
+          "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+          "description": "Alexander Ovechkin NHL regular-season goals by year.",
+          "data": {
+            "values": [
+              { "season": "2005-06", "year_start": 2005, "goals": 52 },
+              { "season": "2006-07", "year_start": 2006, "goals": 46 },
+              { "season": "2007-08", "year_start": 2007, "goals": 65 },
+              { "season": "2008-09", "year_start": 2008, "goals": 56 },
+              { "season": "2009-10", "year_start": 2009, "goals": 50 },
+              { "season": "2010-11", "year_start": 2010, "goals": 32 },
+              { "season": "2011-12", "year_start": 2011, "goals": 38 },
+              { "season": "2012-13", "year_start": 2012, "goals": 32 },
+              { "season": "2013-14", "year_start": 2013, "goals": 51 },
+              { "season": "2014-15", "year_start": 2014, "goals": 53 },
+              { "season": "2015-16", "year_start": 2015, "goals": 50 },
+              { "season": "2016-17", "year_start": 2016, "goals": 33 },
+              { "season": "2017-18", "year_start": 2017, "goals": 49 },
+              { "season": "2018-19", "year_start": 2018, "goals": 51 },
+              { "season": "2019-20", "year_start": 2019, "goals": 48 },
+              { "season": "2020-21", "year_start": 2020, "goals": 24 },
+              { "season": "2021-22", "year_start": 2021, "goals": 50 },
+              { "season": "2022-23", "year_start": 2022, "goals": 42 },
+              { "season": "2023-24", "year_start": 2023, "goals": 31 },
+              { "season": "2024-25", "year_start": 2024, "goals": 44 }
+            ]
+          },
+          "mark": "bar",
+          "encoding": {
+            "x": {
+              "field": "year_start",
+              "type": "ordinal",
+              "title": "Season Start Year"
+            },
+            "y": {
+              "field": "goals",
+              "type": "quantitative",
+              "title": "Goals Scored"
+            },
+            "tooltip": [
+              { "field": "season", "title": "Season" },
+              { "field": "goals", "title": "Goals" }
+            ]
+          }
+        };
+        vegaEmbed("#chart", ovechkinSpec);
+
+        const gagarinCupSpec = {
+          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+          "description": "KHL Gagarin Cup titles won by each team (2009–2025). Bar chart with text labels.",
+          "data": {
+            "values": [
+              { "team": "Ak Bars Kazan", "titles": 3 },
+              { "team": "Dynamo Moscow", "titles": 2 },
+              { "team": "SKA Saint Petersburg", "titles": 2 },
+              { "team": "CSKA Moscow", "titles": 3 },
+              { "team": "Metallurg Magnitogorsk", "titles": 3 },
+              { "team": "Salavat Yulaev Ufa", "titles": 1 },
+              { "team": "Lokomotiv Yaroslavl", "titles": 1 },
+              { "team": "Avangard Omsk", "titles": 1 }
+            ]
+          },
+          "encoding": {
+            "y": { "field": "team", "type": "nominal", "title": "Team", "sort": "-x" },
+            "x": {
+              "field": "titles",
+              "type": "quantitative",
+              "title": "Number of Gagarin Cups",
+              "scale": { "domain": [0, 4] },
+              "axis": { "values": [0, 1, 2, 3, 4] }
+            }
+          },
+          "layer": [
+            {
+              "mark": { "type": "bar", "color": "#d42b2b", "cornerRadiusEnd": 3 }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "align": "left",
+                "baseline": "middle",
+                "dx": 3,
+                "fontSize": 12,
+                "color": "black"
+              },
+              "encoding": {
+                "text": { "field": "titles", "type": "quantitative" }
+              }
+            }
+          ],
+          "config": {
+            "view": { "stroke": "transparent" },
+            "axis": { "labelFontSize": 12, "titleFontSize": 13 }
+          }
+        };
+        vegaEmbed("#chart2", gagarinCupSpec);
+    </script>
+</body>
+</html>
