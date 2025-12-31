@@ -3,266 +3,472 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hockey temple</title>
+    <title>Alexander Ovechkin: The Great Eight | Career Dashboard</title>
+    <link rel="icon" type="image/png" href="https://www.thathashtagshow.com/wp-content/uploads/2025/04/Pop-Alex-Ovechkin-GR895-hi-res.png">
+    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
     <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.8) 0%, rgba(203, 181, 226, 0.8) 100%),
-                        url('https://library.sportingnews.com/styles/twitter_card_120x120/s3/2022-03/khl-logo-030822-getty-ftr.jpg?itok=mBlIAbCq');
+            background-image: url('https://livesport-ott-images.ssl.cdn.cra.cz/r900xfq60/ff8c95c8-25fa-4f5a-8b85-36597ddea3b0.jpeg');
             background-size: cover;
-            background-position: center;
             background-attachment: fixed;
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
         }
-
-        .container {
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-            padding: 50px;
-            max-width: 600px;
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
             width: 100%;
-            text-align: center;
-            animation: fadeIn 0.6s ease-in;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.75) 0%, rgba(4, 30, 66, 0.7) 50%, rgba(0, 0, 0, 0.75) 100%);
+            z-index: 0;
+            pointer-events: none;
         }
-
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        h1 {
-            color: #333;
-            font-size: 2.5em;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        p {
-            color: #666;
-            font-size: 1.1em;
-            line-height: 1.6;
-            margin-bottom: 30px;
-        }
-
-        .welcome-icon {
-            font-size: 4em;
-            margin-bottom: 20px;
-            animation: bounce 2s infinite;
-        }
-
-        @keyframes bounce {
-            0%, 100% {
-                transform: translateY(0);
-            }
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-
-        .button {
-            display: inline-block;
-            padding: 12px 30px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
-            font-weight: bold;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            margin: 10px;
-        }
-
-        .button:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
-        }
-
-        .features {
-            margin-top: 40px;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-            gap: 20px;
-        }
-
-        .feature {
-            padding: 20px;
-            background: #f8f9fa;
-            border-radius: 10px;
-            transition: transform 0.3s ease;
-        }
-
-        .feature:hover {
-            transform: translateY(-5px);
-        }
-
-        .feature h3 {
-            color: #667eea;
-            margin-bottom: 10px;
-            font-size: 1.1em;
-        }
-
-        .feature p {
-            color: #888;
-            font-size: 0.9em;
-            margin: 0;
-        }
-
-        #chart, #chart2 {
-            margin-top: 30px;
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                padding: 30px 20px;
-            }
-
-            h1 {
-                font-size: 2em;
-            }
-
-            .features {
-                grid-template-columns: 1fr;
-            }
+        body > * {
+            position: relative;
+            z-index: 1;
         }
     </style>
 </head>
-<body>
-    <div class="container">
-        <div class="welcome-icon">🏒🥅</div>
-        <h1>Hockey visualisation!</h1>
-        <p>Welcome!
-            On this page, you will find two interactive visualizations:
-            
-            1. Alexander Ovechkin's NHL Goals – a season-by-season view of his scoring record.
-            
-            2. KHL Gagarin Cup Winners – showing which teams have won the prestigious Gagarin Cup over the years.</p>
-        
-
-        <div class="features">
-            
+<body class="min-h-screen text-white">
+    <!-- Hero Section -->
+    <div class="container mx-auto px-4 py-12">
+        <div class="text-center mb-12">
+            <h1 class="text-6xl font-bold mb-4 bg-gradient-to-r from-red-600 to-red-500 bg-clip-text text-transparent">
+                ALEXANDER OVECHKIN
+            </h1>
+            <h2 class="text-3xl font-semibold mb-6 text-gray-300">THE GREAT EIGHT</h2>
+            <div class="max-w-3xl mx-auto">
+                <p class="text-lg text-gray-300 leading-relaxed mb-4">
+                    Alexander Ovechkin, the legendary Russian winger for the Washington Capitals, has redefined goal scoring in the modern NHL era. 
+                    From his explosive rookie season in 2005-06 to his continued dominance today, Ovechkin's career represents a remarkable evolution 
+                    from a high-penalty power forward to one of the most efficient pure goal scorers in hockey history.
+                </p>
+                <div class="flex justify-center items-center gap-8 mt-8 text-gray-400">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-red-500">800+</div>
+                        <div class="text-sm">Career Goals</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-red-500">20+</div>
+                        <div class="text-sm">NHL Seasons</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-red-500">#8</div>
+                        <div class="text-sm">Iconic Number</div>
+                    </div>
+                </div>
+            </div>
         </div>
-        <div id="chart"></div>
-        <div id="chart2"></div>
-    </div>
-    <script>
-        const ovechkinSpec = {
-          "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-          "description": "Alexander Ovechkin NHL regular-season goals by year.",
-          "data": {
-            "values": [
-              { "season": "2005-06", "year_start": 2005, "goals": 52 },
-              { "season": "2006-07", "year_start": 2006, "goals": 46 },
-              { "season": "2007-08", "year_start": 2007, "goals": 65 },
-              { "season": "2008-09", "year_start": 2008, "goals": 56 },
-              { "season": "2009-10", "year_start": 2009, "goals": 50 },
-              { "season": "2010-11", "year_start": 2010, "goals": 32 },
-              { "season": "2011-12", "year_start": 2011, "goals": 38 },
-              { "season": "2012-13", "year_start": 2012, "goals": 32 },
-              { "season": "2013-14", "year_start": 2013, "goals": 51 },
-              { "season": "2014-15", "year_start": 2014, "goals": 53 },
-              { "season": "2015-16", "year_start": 2015, "goals": 50 },
-              { "season": "2016-17", "year_start": 2016, "goals": 33 },
-              { "season": "2017-18", "year_start": 2017, "goals": 49 },
-              { "season": "2018-19", "year_start": 2018, "goals": 51 },
-              { "season": "2019-20", "year_start": 2019, "goals": 48 },
-              { "season": "2020-21", "year_start": 2020, "goals": 24 },
-              { "season": "2021-22", "year_start": 2021, "goals": 50 },
-              { "season": "2022-23", "year_start": 2022, "goals": 42 },
-              { "season": "2023-24", "year_start": 2023, "goals": 31 },
-              { "season": "2024-25", "year_start": 2024, "goals": 44 }
-            ]
-          },
-          "mark": "bar",
-          "encoding": {
-            "x": {
-              "field": "year_start",
-              "type": "ordinal",
-              "title": "Season Start Year"
-            },
-            "y": {
-              "field": "goals",
-              "type": "quantitative",
-              "title": "Goals Scored"
-            },
-            "tooltip": [
-              { "field": "season", "title": "Season" },
-              { "field": "goals", "title": "Goals" }
-            ]
-          }
-        };
-        vegaEmbed("#chart", ovechkinSpec);
 
-        const gagarinCupSpec = {
-          "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
-          "description": "KHL Gagarin Cup titles won by each team (2009–2025). Bar chart with text labels.",
-          "data": {
-            "values": [
-              { "team": "Ak Bars Kazan", "titles": 3 },
-              { "team": "Dynamo Moscow", "titles": 2 },
-              { "team": "SKA Saint Petersburg", "titles": 2 },
-              { "team": "CSKA Moscow", "titles": 3 },
-              { "team": "Metallurg Magnitogorsk", "titles": 3 },
-              { "team": "Salavat Yulaev Ufa", "titles": 1 },
-              { "team": "Lokomotiv Yaroslavl", "titles": 1 },
-              { "team": "Avangard Omsk", "titles": 1 }
-            ]
-          },
-          "encoding": {
-            "y": { "field": "team", "type": "nominal", "title": "Team", "sort": "-x" },
-            "x": {
-              "field": "titles",
-              "type": "quantitative",
-              "title": "Number of Gagarin Cups",
-              "scale": { "domain": [0, 4] },
-              "axis": { "values": [0, 1, 2, 3, 4] }
-            }
-          },
-          "layer": [
-            {
-              "mark": { "type": "bar", "color": "#d42b2b", "cornerRadiusEnd": 3 }
+        <!-- Charts Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <!-- Chart 1: Goal Distribution -->
+            <div class="bg-white/10 backdrop-blur-md rounded-lg shadow-2xl p-6 border border-white/20">
+                <h3 class="text-2xl font-bold mb-4 text-red-500">Goal Distribution by Type</h3>
+                <div id="goal-distribution" class="w-full"></div>
+                <div class="mt-6 p-4 bg-black/30 backdrop-blur-sm rounded-lg border-l-4 border-red-600">
+                    <h4 class="font-semibold mb-2 text-gray-200">Insights</h4>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Ovechkin's goal distribution reveals his versatility as a scorer. While even-strength goals (EVG) dominate his production, 
+                        his power-play prowess (PPG) has been consistently elite throughout his career. The evolution shows a player who adapted 
+                        his game to maximize efficiency while maintaining his scoring touch in all situations.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Chart 2: Goals with Shooting Efficiency -->
+            <div class="bg-white/10 backdrop-blur-md rounded-lg shadow-2xl p-6 border border-white/20">
+                <h3 class="text-2xl font-bold mb-4 text-red-500">Goals per Season with Shooting Efficiency</h3>
+                <div id="shots-goals-efficiency" class="w-full"></div>
+                <div class="mt-6 p-4 bg-black/30 backdrop-blur-sm rounded-lg border-l-4 border-red-600">
+                    <h4 class="font-semibold mb-2 text-gray-200">Insights</h4>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        The transformation is clear: early in his career, Ovechkin relied on volume shooting, but as he matured, his shooting 
+                        efficiency improved dramatically. The bar color gradient (lighter to darker red) represents shooting efficiency—darker 
+                        bars indicate higher efficiency. The subtle gray background bars show total shots on goal for context. This visualization 
+                        demonstrates his evolution from a high-volume shooter to a high-efficiency marksman, maintaining elite goal totals while 
+                        becoming more selective and precise with his opportunities.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart 3: PIM vs ATOI Career Path (Full Width) -->
+        <div class="bg-white/10 backdrop-blur-md rounded-lg shadow-2xl p-6 border border-white/20 mb-12">
+            <h3 class="text-2xl font-bold mb-4 text-red-500">Career Evolution: Penalty Minutes vs Time on Ice</h3>
+            <div id="pim-atoi-career" class="w-full"></div>
+            <div class="mt-6 p-4 bg-black/30 backdrop-blur-sm rounded-lg border-l-4 border-red-600">
+                <h4 class="font-semibold mb-2 text-gray-200">Insights</h4>
+                <p class="text-sm text-gray-300 leading-relaxed">
+                    This career trajectory visualization tells the story of Ovechkin's maturation. Early seasons show high penalty minutes 
+                    (PIM) as a physical, aggressive power forward. Over time, his penalty minutes decreased while his average time on ice 
+                    (ATOI) remained consistently high, reflecting his transition to a more disciplined, positionally sound player who 
+                    maximizes his impact without unnecessary penalties—a hallmark of his evolution into one of hockey's greatest goal scorers.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-[#041E42] border-t-4 border-[#C8102E] mt-16">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
+                <!-- Left Section: Logo & Tagline -->
+                <div class="text-center md:text-left">
+                    <h3 class="text-2xl font-bold text-white mb-2">THE GREAT EIGHT</h3>
+                    <p class="text-[#A2AAAD] text-sm">Tracking the journey to hockey history</p>
+                    <p class="text-[#A2AAAD] text-xs mt-2">Alexander Ovechkin Career Dashboard</p>
+                </div>
+
+                <!-- Center Section: Quick Links -->
+                <div class="text-center">
+                    <h4 class="text-white font-semibold mb-3 text-sm uppercase tracking-wide">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="https://www.nhl.com/player/alexander-ovechkin-8471214" target="_blank" 
+                               class="text-[#A2AAAD] hover:text-[#C8102E] transition-colors text-sm">
+                                NHL.com - Player Profile
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.nhl.com/capitals" target="_blank" 
+                               class="text-[#A2AAAD] hover:text-[#C8102E] transition-colors text-sm">
+                                Washington Capitals
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://www.hockey-reference.com/players/o/ovechal01.html" target="_blank" 
+                               class="text-[#A2AAAD] hover:text-[#C8102E] transition-colors text-sm">
+                                Hockey Reference
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Right Section: Social & Data Info -->
+                <div class="text-center md:text-right">
+                    <h4 class="text-white font-semibold mb-3 text-sm uppercase tracking-wide">Connect</h4>
+                    <div class="flex justify-center md:justify-end gap-4 mb-4">
+                        <a href="https://www.instagram.com/aleksandrovechkinofficial/" target="_blank" 
+                           class="text-[#A2AAAD] hover:text-[#C8102E] transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="https://twitter.com/ovi8" target="_blank" 
+                           class="text-[#A2AAAD] hover:text-[#C8102E] transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.facebook.com/ovechkin" target="_blank" 
+                           class="text-[#A2AAAD] hover:text-[#C8102E] transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                        </a>
+                    </div>
+                    <p class="text-[#A2AAAD] text-xs">Data updated: 2024-25 Season</p>
+                </div>
+            </div>
+
+            <!-- Copyright Line -->
+            <div class="border-t border-[#A2AAAD]/20 pt-6 mt-6">
+                <p class="text-center text-[#A2AAAD] text-xs">
+                    © 2025 Ovechkin Stats Tracker. All NHL logos and marks are property of the NHL.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Chart 1: Goal Distribution (Stacked Bar)
+        const goalDistributionSpec = {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "title": {
+                "text": "Goal Distribution by Type (EVG, PPG, SHG)",
+                "subtitle": "Stacked bar chart showing goal breakdown per season",
+                "anchor": "start",
+                "color": "#C8102E"
             },
-            {
-              "mark": {
-                "type": "text",
-                "align": "left",
-                "baseline": "middle",
-                "dx": 3,
-                "fontSize": 12,
-                "color": "black"
-              },
-              "encoding": {
-                "text": { "field": "titles", "type": "quantitative" }
-              }
+            "width": "container",
+            "height": 400,
+            "data": {
+                "url": "https://gist.githubusercontent.com/GZoltan89/7c3440b25c7351d1ecd0ebccb74a90f0/raw/b4e44cbf92bf65475a7b51ef550ae6eeccee7edb/OviGoals.csv",
+                "format": {"type": "csv", "delimiter": ";"}
+            },
+            "transform": [{"fold": ["EVG", "PPG", "SHG"], "as": ["GoalType", "Count"]}],
+            "layer": [
+                {
+                    "mark": {"type": "bar", "tooltip": true},
+                    "encoding": {
+                        "x": {
+                            "field": "Season",
+                            "type": "ordinal",
+                            "title": "Season",
+                            "axis": {"labelAngle": -45, "labelColor": "#A2AAAD", "titleColor": "#A2AAAD"}
+                        },
+                        "y": {
+                            "field": "Count",
+                            "type": "quantitative",
+                            "title": "Goals",
+                            "scale": {"domain": [0, 80]},
+                            "axis": {"labelColor": "#A2AAAD", "titleColor": "#A2AAAD"}
+                        },
+                        "color": {
+                            "field": "GoalType",
+                            "type": "nominal",
+                            "title": "Goal Type",
+                            "scale": {
+                                "domain": ["EVG", "PPG", "SHG"],
+                                "range": ["#C8102E", "#041E42", "#A2AAAD"]
+                            },
+                            "legend": {
+                                "orient": "top",
+                                "labelColor": "#A2AAAD",
+                                "titleColor": "#A2AAAD",
+                                "labelExpr": "{'EVG': 'Even Strength (EVG)', 'PPG': 'Power Play (PPG)', 'SHG': 'Short Handed (SHG)'}[datum.label]"
+                            }
+                        }
+                    }
+                },
+                {
+                    "mark": {
+                        "type": "text",
+                        "dy": -10,
+                        "baseline": "bottom",
+                        "fontWeight": "bold",
+                        "color": "#FFFFFF"
+                    },
+                    "encoding": {
+                        "x": {"field": "Season", "type": "ordinal"},
+                        "y": {
+                            "field": "G",
+                            "type": "quantitative",
+                            "scale": {"domain": [0, 80]}
+                        },
+                        "text": {"field": "G", "type": "quantitative"}
+                    }
+                }
+            ],
+            "config": {
+                "view": {"stroke": "transparent"},
+                "axis": {"grid": true, "gridColor": "#1F2937", "domainColor": "#A2AAAD"},
+                "background": "transparent"
             }
-          ],
-          "config": {
-            "view": { "stroke": "transparent" },
-            "axis": { "labelFontSize": 12, "titleFontSize": 13 }
-          }
         };
-        vegaEmbed("#chart2", gagarinCupSpec);
+
+        // Chart 2: Shots vs Goals & Efficiency (Simplified)
+        const shotsGoalsEfficiencySpec = {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "title": {
+                "text": "Goals per Season with Shooting Efficiency",
+                "subtitle": "Bar color indicates shooting efficiency (darker = more efficient)",
+                "anchor": "start",
+                "color": "#C8102E"
+            },
+            "width": "container",
+            "height": 400,
+            "data": {
+                "url": "https://gist.githubusercontent.com/GZoltan89/d24909acf26d8c23cce53c2cb79b3caa/raw/af52eb5297654a901f3e65704e307c884dba9697/OviShotGoal.csv",
+                "format": {"type": "csv", "delimiter": ";"}
+            },
+            "transform": [
+                {"calculate": "(datum.G / datum.SOG) * 100", "as": "ShootingPercentage"}
+            ],
+            "layer": [
+                {
+                    "mark": {
+                        "type": "bar",
+                        "opacity": 0.15,
+                        "color": "#A2AAAD",
+                        "stroke": "#A2AAAD",
+                        "strokeWidth": 1,
+                        "cornerRadius": 2
+                    },
+                    "encoding": {
+                        "x": {
+                            "field": "Season",
+                            "type": "ordinal",
+                            "title": "Season",
+                            "axis": {"labelAngle": -45, "labelColor": "#A2AAAD", "titleColor": "#A2AAAD"}
+                        },
+                        "y": {
+                            "field": "SOG",
+                            "type": "quantitative",
+                            "title": "Goals",
+                            "axis": {"labelColor": "#A2AAAD", "titleColor": "#A2AAAD"}
+                        }
+                    }
+                },
+                {
+                    "mark": {
+                        "type": "bar",
+                        "opacity": 0.9,
+                        "cornerRadius": 4,
+                        "tooltip": true
+                    },
+                    "encoding": {
+                        "x": {
+                            "field": "Season",
+                            "type": "ordinal",
+                            "title": "Season",
+                            "axis": {"labelAngle": -45, "labelColor": "#A2AAAD", "titleColor": "#A2AAAD"}
+                        },
+                        "y": {
+                            "field": "G",
+                            "type": "quantitative",
+                            "title": "Goals",
+                            "axis": {"labelColor": "#A2AAAD", "titleColor": "#A2AAAD"}
+                        },
+                        "color": {
+                            "field": "ShootingPercentage",
+                            "type": "quantitative",
+                            "title": "Shooting Efficiency (%)",
+                            "scale": {
+                                "range": ["#ff6b6b", "#C8102E", "#8b0000"],
+                                "domain": [8, 20]
+                            },
+                            "legend": {
+                                "orient": "right",
+                                "labelColor": "#A2AAAD",
+                                "titleColor": "#A2AAAD",
+                                "gradientLength": 200
+                            }
+                        },
+                        "tooltip": [
+                            {"field": "Season", "title": "Season"},
+                            {"field": "GP", "title": "Games Played"},
+                            {"field": "SOG", "title": "Shots on Goal"},
+                            {"field": "G", "title": "Goals"},
+                            {"field": "ShootingPercentage", "title": "Shooting Efficiency (%)", "format": ".2f"}
+                        ]
+                    }
+                }
+            ],
+            "config": {
+                "view": {"stroke": "transparent"},
+                "axis": {"grid": true, "gridColor": "#1F2937", "domainColor": "#A2AAAD"},
+                "background": "transparent"
+            }
+        };
+
+        // Chart 3: PIM vs ATOI Career Path
+        const pimAtoiCareerSpec = {
+            "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+            "title": {
+                "text": "Career Path: Penalty Minutes vs Average Time on Ice",
+                "subtitle": "Evolution from high-penalty power forward to efficient goal scorer",
+                "anchor": "start",
+                "color": "#C8102E"
+            },
+            "width": "container",
+            "height": 500,
+            "data": {
+                "url": "https://gist.githubusercontent.com/GZoltan89/87cc7d405911f26db547f83a0619c544/raw/a8078511f2ca714db9671f3f2f00dad33d8a09a5/OviPenalty.csv",
+                "format": {"type": "csv"}
+            },
+            "transform": [
+                {"calculate": "split(datum.ATOI, ':')[0]", "as": "min"},
+                {"calculate": "split(datum.ATOI, ':')[1]", "as": "sec"},
+                {
+                    "calculate": "toNumber(datum.min) + (toNumber(datum.sec) / 60)",
+                    "as": "ATOI_decimal"
+                }
+            ],
+            "layer": [
+                {
+                    "mark": {
+                        "type": "line",
+                        "point": false,
+                        "interpolate": "monotone",
+                        "color": "#C8102E",
+                        "strokeWidth": 3,
+                        "opacity": 0.6
+                    },
+                    "encoding": {
+                        "x": {
+                            "field": "ATOI_decimal",
+                            "type": "quantitative",
+                            "title": "Average Time on Ice (minutes)",
+                            "scale": {"zero": false},
+                            "axis": {"labelColor": "#A2AAAD", "titleColor": "#A2AAAD"}
+                        },
+                        "y": {
+                            "field": "PIM",
+                            "type": "quantitative",
+                            "title": "Penalty Minutes (PIM)",
+                            "axis": {"labelColor": "#A2AAAD", "titleColor": "#A2AAAD"}
+                        },
+                        "order": {"field": "Season", "type": "ordinal"}
+                    }
+                },
+                {
+                    "mark": {
+                        "type": "point",
+                        "size": 200,
+                        "filled": true,
+                        "color": "#C8102E",
+                        "stroke": "#FFFFFF",
+                        "strokeWidth": 2,
+                        "shape": "circle"
+                    },
+                    "encoding": {
+                        "x": {"field": "ATOI_decimal", "type": "quantitative"},
+                        "y": {"field": "PIM", "type": "quantitative"},
+                        "tooltip": [
+                            {"field": "Season", "title": "Season"},
+                            {"field": "ATOI", "title": "Average Time on Ice"},
+                            {"field": "PIM", "title": "Penalty Minutes"}
+                        ]
+                    }
+                },
+                {
+                    "mark": {
+                        "type": "text",
+                        "align": "left",
+                        "dx": 8,
+                        "fontSize": 10,
+                        "fontWeight": "lighter",
+                        "color": "#A2AAAD"
+                    },
+                    "encoding": {
+                        "x": {"field": "ATOI_decimal", "type": "quantitative"},
+                        "y": {"field": "PIM", "type": "quantitative"},
+                        "text": {"field": "Season", "type": "nominal"},
+                        "opacity": {
+                            "condition": {
+                                "test": "datum.Season == '2005-06' || datum.Season == '2009-10' || datum.Season == '2024-25' || datum.PIM > 70",
+                                "value": 1
+                            },
+                            "value": 0.3
+                        }
+                    }
+                }
+            ],
+            "config": {
+                "view": {"stroke": "transparent"},
+                "axis": {"grid": true, "gridDash": [2, 2], "gridColor": "#1F2937", "domainColor": "#A2AAAD"},
+                "background": "transparent"
+            }
+        };
+
+        // Embed all charts
+        vegaEmbed('#goal-distribution', goalDistributionSpec, {actions: false, theme: 'dark'})
+            .catch(console.error);
+
+        vegaEmbed('#shots-goals-efficiency', shotsGoalsEfficiencySpec, {actions: false, theme: 'dark'})
+            .catch(console.error);
+
+        vegaEmbed('#pim-atoi-career', pimAtoiCareerSpec, {actions: false, theme: 'dark'})
+            .catch(console.error);
     </script>
 </body>
 </html>
+
